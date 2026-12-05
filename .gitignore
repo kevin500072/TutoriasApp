@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+**/build/
+.idea/
+*.iml
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild
+.cxx
+node_modules/
+kotlin-js-store/
+.env
+_to_delete/
