@@ -9,8 +9,8 @@ package com.tutorias.app.data
  * 2) Cuando despliegues en Railway pega tu dominio en RAILWAY_URL y pon USAR_RAILWAY = true.
  */
 object ApiConfig {
-    const val RAILWAY_URL = "https://TU-BACKEND.up.railway.app"
-    const val USAR_RAILWAY = false
+    const val RAILWAY_URL = "https://tutoriasapp-production.up.railway.app"
+    const val USAR_RAILWAY = true
 
     val baseUrl: String
         get() = if (USAR_RAILWAY) RAILWAY_URL else urlLocalPlataforma()
