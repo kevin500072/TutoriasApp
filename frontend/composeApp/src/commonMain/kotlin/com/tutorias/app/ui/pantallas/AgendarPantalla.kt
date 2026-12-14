@@ -46,6 +46,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tutorias.app.data.Tutor
+import com.tutorias.app.ui.BotonCamara
+import com.tutorias.app.ui.FotoDuda
 import com.tutorias.app.ui.Iconos
 import com.tutorias.app.ui.componentes.Avatar
 import com.tutorias.app.ui.componentes.PantallaBase
@@ -188,6 +190,9 @@ fun AgendarPantalla(
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                // Sensor: cámara del celular para adjuntar una foto de la duda
+                BotonCamara(alTomarFoto = vm::onFoto)
+                estado.foto?.let { FotoDuda(it) }
                 val opciones = listOf("PRESENCIAL" to "Presencial", "EN_LINEA" to "En línea")
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     opciones.forEachIndexed { i, (valor, texto) ->

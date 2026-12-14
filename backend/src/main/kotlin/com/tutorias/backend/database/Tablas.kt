@@ -42,4 +42,5 @@ object Sesiones : IntIdTable("sesiones") {
     val tema = varchar("tema", 200)
     val modalidad = varchar("modalidad", 20) // PRESENCIAL | EN_LINEA
     val estado = varchar("estado", 20).default("PENDIENTE") // PENDIENTE | CONFIRMADA | COMPLETADA | CANCELADA
+    val foto = text("foto").nullable() // foto de la duda (JPEG en Base64), tomada con la cámara
 }

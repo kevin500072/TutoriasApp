@@ -22,6 +22,7 @@ data class AgendarUiState(
     val hora: String? = null,
     val tema: String = "",
     val modalidad: String = "PRESENCIAL",
+    val foto: String? = null,
     val enviando: Boolean = false,
     val error: String? = null,
     val sesionCreada: Sesion? = null,
@@ -76,6 +77,7 @@ class AgendarViewModel(
     fun elegirHora(hora: String) = _estado.update { it.copy(hora = hora, error = null) }
     fun onTema(tema: String) = _estado.update { it.copy(tema = tema.take(200), error = null) }
     fun onModalidad(m: String) = _estado.update { it.copy(modalidad = m) }
+    fun onFoto(foto: String?) = _estado.update { it.copy(foto = foto) }
 
     fun confirmar() {
         val s = _estado.value
@@ -92,6 +94,7 @@ class AgendarViewModel(
                         hora = s.hora!!,
                         tema = s.tema.trim(),
                         modalidad = s.modalidad,
+                        foto = s.foto,
                     )
                 )
                 _estado.update { it.copy(enviando = false, sesionCreada = sesion) }

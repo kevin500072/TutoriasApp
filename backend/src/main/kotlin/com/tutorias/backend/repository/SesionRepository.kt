@@ -41,6 +41,7 @@ class SesionRepository {
     suspend fun crear(req: SesionRequest): Int = dbQuery {
         require(req.tema.isNotBlank()) { "Escribe el tema de la tutoría" }
         require(req.modalidad in modalidadesValidas) { "Modalidad inválida" }
+        require((req.foto?.length ?: 0) <= 60_000) { "La foto es demasiado grande" }
 
         val ocupado = Sesiones.selectAll().where {
             (Sesiones.tutorId eq EntityID(req.tutorId, Tutores)) and
@@ -58,6 +59,7 @@ class SesionRepository {
             it[tema] = req.tema.trim()
             it[modalidad] = req.modalidad
             it[estado] = "PENDIENTE"
+            it[foto] = req.foto
         }.value
     }
 
@@ -84,6 +86,7 @@ class SesionRepository {
         tema = this[Sesiones.tema],
         modalidad = this[Sesiones.modalidad],
         estado = this[Sesiones.estado],
+        foto = this[Sesiones.foto],
     )
 }
 

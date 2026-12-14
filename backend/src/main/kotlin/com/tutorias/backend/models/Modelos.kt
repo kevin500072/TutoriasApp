@@ -74,6 +74,7 @@ data class Sesion(
     val tema: String,
     val modalidad: String,
     val estado: String,
+    val foto: String? = null,
 )
 
 @Serializable
@@ -84,6 +85,7 @@ data class SesionRequest(
     val hora: String,
     val tema: String,
     val modalidad: String,
+    val foto: String? = null,
 )
 
 @Serializable

@@ -339,6 +339,7 @@ fun TarjetaSesion(sesion: Sesion, onCancelar: (() -> Unit)?, modifier: Modifier 
             }
             Spacer(Modifier.height(12.dp))
             Text("\"${sesion.tema}\"", style = MaterialTheme.typography.bodyMedium)
+            sesion.foto?.let { com.tutorias.app.ui.FotoDuda(it) }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 FilaInfo(Iconos.Reloj, "${sesion.hora} h")

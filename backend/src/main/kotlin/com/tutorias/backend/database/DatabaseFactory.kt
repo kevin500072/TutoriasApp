@@ -35,6 +35,10 @@ object DatabaseFactory {
             SchemaUtils.create(Usuarios, Materias, Tutores, Sesiones)
             DatosIniciales.insertarSiEstaVacio()
         }
+        // Agrega la columna de la foto (cámara) a bases de datos ya existentes; si ya existe, no hace nada
+        try {
+            transaction { exec("ALTER TABLE sesiones ADD COLUMN foto TEXT NULL") }
+        } catch (_: Exception) { }
     }
 
     private fun construirJdbcUrl(): String {
