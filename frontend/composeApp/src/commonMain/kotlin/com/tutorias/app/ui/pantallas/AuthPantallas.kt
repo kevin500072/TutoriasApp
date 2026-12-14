@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.tutorias.app.data.ValidadorPassword
 import com.tutorias.app.ui.Iconos
 import com.tutorias.app.ui.theme.Indigo
 import com.tutorias.app.ui.theme.Rojo
@@ -156,7 +157,8 @@ fun RegistroPantalla(
         )
         OutlinedTextField(
             value = estado.password, onValueChange = vm::onPassword,
-            label = { Text("Contraseña (mín. 6) *") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            label = { Text("Contraseña *") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            supportingText = { Text(ValidadorPassword.REGLAS) },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         )

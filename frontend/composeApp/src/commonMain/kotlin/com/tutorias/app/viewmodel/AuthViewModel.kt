@@ -1,5 +1,6 @@
 package com.tutorias.app.viewmodel
 
+import com.tutorias.app.data.ValidadorPassword
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tutorias.app.data.RegistroRequest
@@ -63,8 +64,7 @@ class AuthViewModel(
         val error = when {
             s.nombre.isBlank() -> "Escribe tu nombre"
             !s.correo.contains("@") -> "Escribe un correo válido"
-            s.password.length < 6 -> "La contraseña debe tener al menos 6 caracteres"
-            else -> null
+            else -> ValidadorPassword.validar(s.password, s.nombre, s.correo.trim())
         }
         if (error != null) {
             _estado.update { it.copy(error = error) }

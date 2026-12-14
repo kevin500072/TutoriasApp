@@ -4,6 +4,7 @@ import com.tutorias.backend.models.ErrorResponse
 import com.tutorias.backend.models.LoginRequest
 import com.tutorias.backend.models.RegistroRequest
 import com.tutorias.backend.repository.UsuarioRepository
+import com.tutorias.backend.util.ValidadorPassword
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
@@ -18,7 +19,7 @@ fun Route.authRoutes(repo: UsuarioRepository) {
             val req = call.receive<RegistroRequest>()
             require(req.nombre.isNotBlank()) { "El nombre es obligatorio" }
             require(req.correo.contains("@")) { "Correo inválido" }
-            require(req.password.length >= 6) { "La contraseña debe tener al menos 6 caracteres" }
+            ValidadorPassword.validar(req.password, req.nombre, req.correo)?.let { throw IllegalArgumentException(it) }
             val usuario = repo.registrar(req)
             call.respond(HttpStatusCode.Created, usuario)
         }
